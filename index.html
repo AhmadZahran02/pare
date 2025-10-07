@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unforgettable Moments</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      /* GANTI FOTO BACKGROUND DI SINI 👇 */
+      background-image: url('bg.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Lapisan gelap agar teks terlihat jelas */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(2px);
+      z-index: 0;
+    }
+
+    header, .categories, .gallery, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      width: 100%;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    header h1 {
+      font-size: 2.7em;
+      color: #fff;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    }
+
+    header p {
+      font-size: 1.1em;
+      color: #f0f0f0;
+      margin-top: 8px;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 40px 0;
+      gap: 20px;
+    }
+
+    .category {
+      background: rgba(255,255,255,0.2);
+      padding: 15px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .category:hover {
+      background: rgba(255,255,255,0.5);
+      color: #2b5876;
+      transform: scale(1.1);
+    }
+
+    .gallery {
+      display: none;
+      max-width: 1000px;
+      width: 90%;
+      margin-bottom: 60px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .gallery.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .item {
+      background: rgba(255,255,255,0.9);
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      color: #333;
+    }
+
+    .item:hover {
+      transform: translateY(-5px);
+    }
+
+    .item img, .item video {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .caption {
+      padding: 10px;
+      text-align: center;
+      font-size: 0.95em;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 15px;
+      text-align: center;
+      color: #f0f0f0;
+      font-size: 0.9em;
+      background: rgba(0, 0, 0, 0.3);
+      width: 100%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌸 Unforgettable Moments 🌸</h1>
+    <p>pilih aja mau liat yang mana, jangan lupa sama aku ya ngehe</p>
+  </header>
+
+  <div class="categories">
+    <div class="category" onclick="showGallery('malang')">Malang</div>
+    <div class="category" onclick="showGallery('kelud')">Gunung Kelud</div>
+    <div class="category" onclick="showGallery('pare')">Pare</div>
+  </div>
+
+  <!-- GALERI MALANG -->
+  <div id="malang" class="gallery">
+    <div class="item">
+      <img src="putri.jpeg" alt="Malang 1">
+      <div class="caption">ini adalah putri tidur</div>
+    </div>
+    <div class="item">
+      <video controls>
+        <source src="kangenn.mp4" type="video/mp4">
+      </video>
+      <div class="caption">cieee kangenn</div>
+    </div>
+    <div class="item">
+      <img src="beehh.jpeg" alt="Malang 2">
+      <div class="caption">Suasana malam di Batu yang penuh cahaya ✨</div>
+    </div>
+    <div class="item">
+        <img src="trio.jpeg" alt="Malang 1">
+        <div class="caption">dua bocil kematian dan putri tidur</div>
+      </div>
+      <div class="item">
+        <img src="masjid.jpeg" alt="Malang 1">
+        <div class="caption">tragedi masjid masjid masdjid wleeeeeek 😝</div>
+      </div>
+      <div class="item">
+        <img src="nistot.jpeg" alt="Malang 1">
+        <div class="caption">ternyata putri tidur cantikk kalo bangun</div>
+      </div>
+      <div class="item">
+        <img src="lemes.jpeg" alt="Malang 1">
+        <div class="caption">sbenarnya masih pusingg wkwkkw</div>
+      </div>
+      <div class="item">
+        <img src="nopal.jpeg" alt="Malang 1">
+        <div class="caption">nopal kind dan nopal so kind</div>
+      </div>
+      <div class="item">
+        <img src="hp.jpeg" alt="Malang 1">
+        <div class="caption">hp terossss</div>
+      </div>
+      <div class="item">
+        <img src="vintage.jpeg" alt="Malang 1">
+        <div class="caption">main main ke kampung vintage</div>
+      </div>
+      <div class="item">
+        <img src="calep.jpeg" alt="Malang 1">
+        <div class="caption">cissssss</div>
+      </div>
+  </div>
+
+  <!-- GALERI KELUD -->
+  <div id="kelud" class="gallery">
+    <div class="item">
+      <img src="1.jpeg" alt="Kelud 1">
+      <div class="caption">Mendaki Gunung Kelud di pagi hari 🏞️</div>
+    </div>
+    <div class="item">
+      <video controls>
+        <source src="sore.mp4" type="video/mp4">
+      </video>
+      <div class="caption">bikin trend lari larian</div>
+    </div>
+    <div class="item">
+      <img src="2.jpeg" alt="Kelud 2">
+      <div class="caption">Istirahat sejenak di puncak 💪</div>
+    </div>
+    <div class="item">
+        <img src="3.jpeg" alt="Kelud 2">
+        <div class="caption">foto dulu sebelum turun </div>
+      </div>
+      <div class="item">
+        <img src="4.jpeg" alt="Kelud 2">
+        <div class="caption">keren juga vibesnya kayak di film film</div>
+      </div>
+      <div class="item">
+        <img src="5.jpeg" alt="Kelud 2">
+        <div class="caption">foto sebelum jalan dari basecamp ke pos 1 😱</div>
+      </div>
+      <div class="item">
+        <img src="6.jpeg" alt="Kelud 2">
+        <div class="caption">akhirnya sampe bawahh </div>
+      </div>
+      <div class="item">
+        <img src="a.jpeg" alt="Kelud 2">
+        <div class="caption">detik detik kebelet berak</div>
+      </div>
+      <div class="item">
+        <img src="b.jpeg" alt="Kelud 2">
+        <div class="caption">chef yang gak perlu resep lagi coba makanannya</div>
+      </div>
+      <div class="item">
+        <img src="c.jpeg" alt="Kelud 2">
+        <div class="caption">ganteng jugaa aku yaa</div>
+      </div>
+      <div class="item">
+        <img src="d.jpeg" alt="Kelud 2">
+        <div class="caption">pasukan berani mati takut lapar btw muka nisa lucu merah</div>
+      </div>
+      <div class="item">
+        <img src="e.jpeg" alt="Kelud 2">
+        <div class="caption">foto dulu sebelum naik malam malam</div>
+      </div>
+      <div class="item">
+        <img src="f.jpeg" alt="Kelud 2">
+        <div class="caption">vibes orang utann</div>
+      </div>
+      <div class="item">
+        <img src="g.jpeg" alt="Kelud 2">
+        <div class="caption">tangga roblox</div>
+      </div>
+      <div class="item">
+        <img src="h.jpeg" alt="Kelud 2">
+        <div class="caption">maniss bangetttttt</div>
+      </div>
+      <div class="item">
+        <img src="yareu.jpeg" alt="Kelud 2">
+        <div class="caption">yareeuubun oraneun mukbangen tebu yaareeuuuu</div>
+      </div>
+    
+  </div>
+
+  <!-- GALERI PARE -->
+  <div id="pare" class="gallery">
+    <div class="item">
+      <img src="k.jpeg" alt="Pare 1">
+      <div class="caption">photoboth bersama 2 cegil 🥵</div>
+    </div>
+    <div class="item">
+      <video controls>
+        <source src="juara.mp4" type="video/mp4">
+      </video>
+      <div class="caption">hunter no counter 🥇 </div>
+    </div>
+    <div class="item">
+      <img src="t.jpeg" alt="Pare 2">
+      <div class="caption">nongkrong pertama kali dan lihat nisa debat ama agoy 🌻</div>
+    </div>
+    <div class="item">
+        <img src="l.jpeg" alt="Pare 1">
+        <div class="caption">ketemu sama temen temen baru dari berbagai daerah</div>
+      </div>
+      <div class="item">
+        <img src="n.jpeg" alt="Pare 1">
+        <div class="caption">niatnya ke pasar senja tapi tutup </div>
+      </div>
+      <div class="item">
+        <video controls>
+          <source src="pesta.mp4" type="video/mp4">
+        </video>
+        <div class="caption">joget joget malam 17an </div>
+      </div>
+      <div class="item">
+        <img src="ganteng.jpeg" alt="Pare 1">
+        <div class="caption">alamakk ganteng nyaaa oii </div>
+      </div>
+      <div class="item">
+        <img src="lucu.jpeg" alt="Pare 1">
+        <div class="caption">pada sok imut anj </div>
+      </div>
+  </div>
+
+  <footer>
+    © 2025 Ahmad Naupal Zahran | Unforgettable Memories Forever 💖
+  </footer>
+
+  <script>
+    function showGallery(id) {
+      const galleries = document.querySelectorAll('.gallery');
+      galleries.forEach(g => g.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 300, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
